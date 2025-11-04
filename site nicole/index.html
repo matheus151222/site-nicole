@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para Nicole 💖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .screen {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      transition: opacity 1s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    h1, h2, p {
+      margin: 1rem;
+      text-shadow: 0 0 20px rgba(255, 77, 109, 0.7);
+    }
+
+    h1 { font-size: 2rem; color: #ff4d6d; }
+    h2 { font-size: 1.3rem; color: #fff; }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      box-shadow: 0 0 15px #ff4d6d;
+      transition: transform 0.3s ease;
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    img, video {
+      max-width: 90%;
+      max-height: 65vh;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 77, 109, 0.4);
+      margin-bottom: 1rem;
+    }
+
+    .caption {
+      color: #ff4d6d;
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    .petal {
+      position: fixed;
+      top: -10px;
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle at 30% 30%, #ff4d6d, #ff0033);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      z-index: 5;
+      filter: blur(0.5px);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      h2 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Música de fundo -->
+  <audio id="musica" autoplay loop>
+    <source src="LOVE LOVE - MC PH, WIU (Solanno, Valtinho, DJ GUI) (FAIXA 03) [kprsbVlu0w8].mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio HTML5.
+  </audio>
+
+  <!-- TELA 1: AVISO -->
+  <div class="screen" id="tela1">
+    <h1>Essa lembrança foi feito com muito carinho 💞</h1>
+    <h2>Cada lembrança aqui tem um pedacinho da nossa história...</h2>
+    <button onclick="mostrarProximaTela()">Entrar 💖</button>
+  </div>
+
+  <!-- TELA 2: FOTO ANTIGA 1 -->
+  <div class="screen hidden" id="tela2">
+    <img src="WhatsApp Image 2025-11-04 at 16.57.26.jpeg" alt="Fotos que você me enviava em 2022">
+    <div class="caption">Você e seus amigos </div>
+    <button onclick="mostrarProximaTela()">➡ Próxima lembrança</button>
+  </div>
+
+  <!-- TELA 3: FOTO ANTIGA 2 -->
+  <div class="screen hidden" id="tela3">
+    <img src="WhatsApp Image 2025-11-04 at 16.57.39 (1).jpeg" alt="Fotos que você me enviava em 2022">
+    <div class="caption">Você linda de coelinha💫</div>
+    <button onclick="mostrarProximaTela()">➡ Próxima lembrança</button>
+  </div>
+
+  <!-- TELA 4: FOTO ANTIGA 3 -->
+  <div class="screen hidden" id="tela4">
+    <img src="WhatsApp Image 2025-11-04 at 16.57.39 (2).jpeg" alt="Fotos que você me enviava em 2022">
+    <div class="caption">Você perfeita 😍</div>
+    <button onclick="mostrarProximaTela()">➡ Continuar</button>
+  </div>
+
+  <!-- TELA 5: FOTO ANTIGA 4 -->
+  <div class="screen hidden" id="tela5">
+    <img src="WhatsApp Image 2025-11-04 at 16.57.39.jpeg" alt="Fotos que você me enviava em 2022">
+    <div class="caption">Lembra desse ursinho? 😍</div>
+    <button onclick="mostrarProximaTela()">➡ Continuar</button>
+  </div>
+
+  <!-- TELA 6: VÍDEO FINAL -->
+  <div class="screen hidden" id="tela6">
+    <video src="WhatsApp Video 2025-11-04 at 16.07.20.mp4" autoplay loop muted playsinline></video>
+    <h1>Hoje, você continua sendo o meu motivo 💋</h1>
+    <p>Não é sobre o tempo que passou, é sobre o que ainda quero viver com você.<br><br>
+    <strong>Com amor, Matheus 💞</strong></p>
+  </div>
+
+  <script>
+    const telas = ["tela1", "tela2", "tela3", "tela4", "tela5", "tela6"];
+    let atual = 0;
+
+    function mostrarProximaTela() {
+      document.getElementById(telas[atual]).classList.add("hidden");
+      atual++;
+      if (atual < telas.length) {
+        document.getElementById(telas[atual]).classList.remove("hidden");
+      }
+
+      // Toca música ao clicar no primeiro botão
+      if (atual === 1) {
+        const audio = document.getElementById('musica');
+        audio.play().catch(() => {});
+      }
+    }
+
+    // Cria pétalas caindo
+    for (let i = 0; i < 25; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = 6 + Math.random() * 5 + 's';
+      petal.style.animationDelay = Math.random() * 5 + 's';
+      petal.style.width = 10 + Math.random() * 15 + 'px';
+      petal.style.height = petal.style.width;
+      document.body.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
